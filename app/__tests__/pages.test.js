@@ -506,9 +506,12 @@ describe("page Catalogue", () => {
     expect(telecharger).toHaveAttribute("download", "BOCARO_Catalogue_FR.pdf");
     expect(screen.getByRole("link", { name: /Consulter — Français/ })).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: /Télécharger — العربية/ })).toHaveAttribute("href", "/catalogues/BOCARO_Catalogue_AR.pdf");
-    // Anglais : annoncé, sans lien.
-    expect(screen.getByText("Bientôt disponible")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /English/ })).not.toBeInTheDocument();
+    // Chaque catalogue disponible a son lien ; « Bientôt disponible »
+    // seulement pour ceux qui n'ont pas encore de fichier.
+    const { CATALOGUES } = await import("../../lib/catalogues");
+    const aVenir = CATALOGUES.filter((x) => !x.fichier).length;
+    expect(screen.getAllByRole("link", { name: /^Télécharger — / })).toHaveLength(CATALOGUES.length - aVenir);
+    expect(screen.queryAllByText("Bientôt disponible")).toHaveLength(aVenir);
   });
 
   it("la langue du visiteur passe en premier, textes traduits", async () => {
