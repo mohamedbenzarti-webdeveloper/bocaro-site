@@ -11,6 +11,7 @@ export default async function sitemap() {
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/produits", priority: 0.9, changeFrequency: "daily" },
     { path: "/simulateur", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/catalogue", priority: 0.7, changeFrequency: "monthly" },
     { path: "/a-propos", priority: 0.6, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
     { path: "/confidentialite", priority: 0.2, changeFrequency: "yearly", lastModified: new Date(MISE_A_JOUR) },

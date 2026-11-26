@@ -493,3 +493,30 @@ describe("mise en page générale", () => {
     expect(html).toMatch(/<main id="contenu" tabindex="-1"/i);
   });
 });
+
+describe("page Catalogue", () => {
+  const charger = async () => (await import("../catalogue/page")).default;
+
+  it("propose de télécharger et de consulter les catalogues disponibles", async () => {
+    locale = "fr";
+    await rendrePage(await charger());
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Nos catalogues à télécharger");
+    const telecharger = screen.getByRole("link", { name: /Télécharger — Français/ });
+    expect(telecharger).toHaveAttribute("href", "/catalogues/BOCARO_Catalogue_FR.pdf");
+    expect(telecharger).toHaveAttribute("download", "BOCARO_Catalogue_FR.pdf");
+    expect(screen.getByRole("link", { name: /Consulter — Français/ })).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: /Télécharger — العربية/ })).toHaveAttribute("href", "/catalogues/BOCARO_Catalogue_AR.pdf");
+    // Anglais : annoncé, sans lien.
+    expect(screen.getByText("Bientôt disponible")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /English/ })).not.toBeInTheDocument();
+  });
+
+  it("la langue du visiteur passe en premier, textes traduits", async () => {
+    locale = "ar";
+    await rendrePage(await charger());
+    const titres = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(titres[0]).toBe("العربية");
+    expect(screen.getByRole("link", { name: /تحميل — العربية/ })).toBeInTheDocument();
+    locale = "fr";
+  });
+});

@@ -35,6 +35,7 @@ export default function Navbar() {
     { href: "/", label: t.nav.home },
     { href: "/a-propos", label: t.nav.about },
     { href: "/produits", label: t.nav.catalogue },
+    { href: "/catalogue", label: t.nav.catalogues },
     { href: "/simulateur", label: t.nav.simulator },
     { href: "/contact", label: t.nav.contact },
   ];

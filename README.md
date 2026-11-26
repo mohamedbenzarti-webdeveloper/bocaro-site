@@ -196,6 +196,25 @@ Le token expire au bout d'environ 60 jours : le renouveler (étape 3).
 
 ---
 
+## Catalogues PDF (page `/catalogue`)
+
+- Fichiers dans `public/catalogues/`, liste dans `lib/catalogues.js` (nom du
+  fichier et taille en octets, pour chaque langue).
+- Chaque catalogue disponible propose **Télécharger** et **Consulter**
+  (ouverture dans un nouvel onglet). La langue du visiteur passe en premier.
+- Un catalogue sans fichier (`fichier: null`, l'anglais pour l'instant)
+  s'affiche « Bientôt disponible », sans lien.
+- **Ajouter la version anglaise** : copier le PDF dans `public/catalogues/`
+  (ex. `BOCARO_Catalogue_EN.pdf`), puis dans `lib/catalogues.js` remplacer
+  `{ langue: "en", fichier: null, octets: null }` par le nom du fichier et sa
+  taille (clic droit → Propriétés → « Taille », en octets). Même démarche
+  pour remplacer un catalogue existant. `npm test` vérifie que chaque fichier
+  existe et que la taille indiquée est la bonne.
+- Les PDF font environ 20 Mo : les garder sous 25 Mo (téléchargement sur
+  mobile) ; au-delà, les compresser avant de les ajouter.
+
+---
+
 ## Pages d'erreur
 
 - `app/not-found.js` : page 404 traduite (adresse inconnue, produit absent

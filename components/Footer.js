@@ -36,6 +36,7 @@ export default function Footer() {
             <li><Link href="/" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.home}</Link></li>
             <li><Link href="/a-propos" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.about}</Link></li>
             <li><Link href="/produits" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.catalogue}</Link></li>
+            <li><Link href="/catalogue" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.catalogues}</Link></li>
             <li><Link href="/simulateur" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.simulator}</Link></li>
             <li><Link href="/contact" className="lien-anime inline-block py-2.5 hover:text-white transition-colors">{t.nav.contact}</Link></li>
           </ul>

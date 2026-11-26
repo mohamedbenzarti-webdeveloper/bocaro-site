@@ -147,6 +147,7 @@ describe("sitemap", () => {
       "https://www.bocaro.test",
       "https://www.bocaro.test/produits",
       "https://www.bocaro.test/simulateur",
+      "https://www.bocaro.test/catalogue",
       "https://www.bocaro.test/a-propos",
       "https://www.bocaro.test/contact",
       "https://www.bocaro.test/confidentialite",
@@ -155,7 +156,7 @@ describe("sitemap", () => {
       "https://www.bocaro.test/produits/p2",
     ]);
     expect(urls.some((u) => u.includes("dashboard") || u.includes("login"))).toBe(false);
-    expect(entrees[8].lastModified.toISOString()).toBe("2026-03-04T00:00:00.000Z");
+    expect(entrees[9].lastModified.toISOString()).toBe("2026-03-04T00:00:00.000Z");
   });
 
   it("date de dernière modification : updated_at, sinon création ; pas de fausse date sur les pages fixes", async () => {
@@ -167,13 +168,13 @@ describe("sitemap", () => {
     const parUrl = Object.fromEntries((await sitemap()).map((e) => [e.url.replace("https://www.bocaro.test", ""), e]));
     expect(parUrl["/produits/p1"].lastModified.toISOString()).toBe("2026-06-01T00:00:00.000Z");
     expect(parUrl["/produits/p2"].lastModified.toISOString()).toBe("2026-03-04T00:00:00.000Z");
-    for (const page of ["", "/produits", "/simulateur", "/a-propos", "/contact"]) expect(parUrl[page].lastModified).toBeUndefined();
+    for (const page of ["", "/produits", "/simulateur", "/catalogue", "/a-propos", "/contact"]) expect(parUrl[page].lastModified).toBeUndefined();
     expect(parUrl["/confidentialite"].lastModified).toEqual(new Date(MISE_A_JOUR));
   });
 
   it("garde les pages fixes si la base est injoignable", async () => {
     produitsBase = new Error("hors ligne");
-    expect((await sitemap()).map((e) => e.url)).toHaveLength(7);
+    expect((await sitemap()).map((e) => e.url)).toHaveLength(8);
   });
 });
 

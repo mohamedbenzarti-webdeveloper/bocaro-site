@@ -58,11 +58,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/catalogue",
-        destination: "/produits",
-        permanent: true,
-      },
+      // /catalogue est désormais la page des catalogues PDF ; seules les
+      // anciennes adresses de fiches (/catalogue/<id>) redirigent encore.
       {
         source: "/catalogue/:id",
         destination: "/produits/:id",

@@ -20,13 +20,14 @@ describe("Navbar", () => {
   const menuMobile = () => document.getElementById("menu-mobile");
   const boutonMenu = () => screen.getByRole("button", { name: "Ouvrir ou fermer le menu" });
 
-  it("affiche les cinq pages et WhatsApp", () => {
+  it("affiche les six pages et WhatsApp", () => {
     rendreAvecLangue(<Navbar />);
     const liens = within(navBureau()).getAllByRole("link").map((l) => [l.textContent, l.getAttribute("href")]);
     expect(liens).toEqual([
       ["Accueil", "/"],
       ["À propos", "/a-propos"],
       ["Produits", "/produits"],
+      ["Catalogue", "/catalogue"],
       ["Simulateur", "/simulateur"],
       ["Contact", "/contact"],
     ]);
